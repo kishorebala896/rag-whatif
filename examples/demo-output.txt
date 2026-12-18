@@ -1,0 +1,36 @@
+=== one-knob advice from 400 random starting configs ===
+trained on 315 logged runs (same count as the paper that
+prompted this); gains/regret in utility points, truth known
+method                    gain  regret  oracle hit  harmful
+marginal leaderboard    0.0246  0.0458       17.8%    15.5%
+additive ridge          0.0593  0.0111       54.0%     6.5%
+regime-aware ridge      0.0684  0.0020       73.8%     0.0%
+oracle best change      0.0704
+held-out RMSE (additive, lambda=1): 0.0332
+held-out RMSE (regime-aware, lambda=10): 0.0161
+
+=== confounding: the fancy configs got the hard workloads ===
+raw log average says large generator: -0.0522
+true effect with good context:        +0.0200 (quality +0.060, cost -0.040)
+
+=== effect heterogeneity: reranker depends on the pool ===
+reranker on hybrid top_k=3   quality -0.0033, utility -0.0233
+reranker on hybrid top_k=16  quality +0.0394, utility +0.0194
+reranker on sparse top_k=16  quality -0.0100, utility -0.0300
+
+=== learning curve: mean regret vs logged runs (5 seeds) ===
+     n   marginal   additive     regime
+   150     0.0447     0.0113     0.0046
+   315     0.0400     0.0104     0.0023
+  1000     0.0442     0.0102     0.0015
+  3000     0.0450     0.0103     0.0013
+
+=== example: top-7 what-ifs for one mediocre config ===
+start utility 0.4311 (fixed chunks @1100, small embedder, dense, top_k=16)
+  chunking -> semantic     predicted +0.0683   true +0.0851
+  chunking -> sliding      predicted +0.0528   true +0.0661
+  retrieval -> hybrid      predicted +0.0466   true +0.0862
+  embedding -> large       predicted +0.0435   true +0.0711
+  chunk_size -> 400        predicted +0.0430   true +0.0515
+  chunk_size -> 512        predicted +0.0408   true +0.0498
+  chunk_size -> 256        predicted +0.0334   true +0.0363
